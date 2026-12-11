@@ -23,9 +23,13 @@ com o desktop, sem Google Drive Desktop montado.
 2. Abre Segurança > Checklists > Exportações > Checklists Pergunta/Resposta
    chamando a função do shell `abrirTela(url, 0, 'GR669', título)` — não
    `page.goto`, que deixa de funcionar depois de um export vazio.
-3. Calcula o período **ancorado em ontem (D-1)**:
-   - Início = 1º dia do **mês de ontem**
-   - Fim = ontem
+3. Calcula **2 períodos** (desde 11/12/2026; `config.json -> incluirMesAnterior`):
+   - mês anterior fechado: 1º ao último dia → `mm.aaaa.csv` do mês anterior
+   - mês vigente: 1º dia a ontem (D-1) → `mm.aaaa.csv` do mês vigente
+   - no dia 1 só o anterior (o vigente ainda não tem dia completo)
+   - em janeiro, se o ano anterior já estiver consolidado em `aaaa.csv`, o
+     dezembro não é rebaixado (não duplica)
+   - uma sessão (login) por período; os passos abaixo valem para cada um
    - Os **4** campos recebem esse mesmo par (Data Serviço Início/Fim + Data
      Inspeção Início/Fim), com hora `00:00` nos de início e `23:59` nos de fim.
 4. Seleciona `Finalidade = 10 - Vistoria de Obras Elétrica` e
@@ -38,7 +42,8 @@ com o desktop, sem Google Drive Desktop montado.
 8. **Compila a pasta inteira** na aba `BD_Checklist_GPM` da planilha de bases,
    carimbando data/hora BRT em `B1` (ver abaixo).
 
-Virada de mês é automática: no dia 1, ontem pertence ao mês anterior, então a
+Virada de mês: o mês anterior é refeito em todo run (pega checklist lançado com
+atraso). Antes de 11/12/2026: no dia 1, ontem pertence ao mês anterior, então a
 rodada fecha o mês anterior completo. Nenhuma lógica extra.
 
 Mês/período **sem registros** (toast laranja "Nenhum registro encontrado") é
